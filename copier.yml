@@ -1,0 +1,31 @@
+_min_copier_version: "9.0.0"
+_templates_suffix: ""
+_exclude:
+  - ".git"
+  - ".pixi"
+  - ".coverage"
+  - "copier.yml"
+  - ".vscode"
+  - ".vscode/**"
+  - "*.ipynb"
+
+project_name:
+  type: str
+  help: Project/package display name
+  default: marimo-rdkit-molab-demo
+
+project_description:
+  type: str
+  help: Short project description
+  default: marimo + Pixi + RDKit + Molab demo
+
+project_author:
+  type: str
+  help: GitHub owner or primary author
+  default: diallobakary4
+
+python_version:
+  type: str
+  help: Python minor version (major.minor)
+  default: "3.12"
+  validator: "{% if not (python_version | regex_search('^\\d+\\.\\d+$')) %}Use major.minor, e.g. 3.12{% endif %}"
